@@ -33,14 +33,14 @@ def _client_ip(request: Request) -> str:
 @app.get("/")
 async def upload_form():
     return FileResponse(
-        path=STATIC_DIR / "upload_pdf.html",
+        path=STATIC_DIR / "new_adress.html",
         media_type="text/html",
     )
 
 @app.get("/express")
 async def upload_form():
     return FileResponse(
-        path=STATIC_DIR / "express_pdf.html",
+        path=STATIC_DIR / "new_adress.html",
         media_type="text/html",
     )
 
@@ -53,6 +53,7 @@ async def health():
 @app.post("/upload")
 async def upload_pdf(request: Request, pdf_file: UploadFile = File(...)):
     print("def upload_pdf")
+    return {"error": "END PDF"}
 
     if not pdf_file.filename or not pdf_file.filename.lower().endswith(".pdf"):
         return {"error": "Разрешены только PDF-файлы"}
@@ -90,6 +91,7 @@ async def upload_pdf(request: Request, pdf_file: UploadFile = File(...)):
 @app.post("/express_upload")
 async def upload_pdf(request: Request, pdf_file: UploadFile = File(...)):
     print("def express_upload_pdf")
+    return {"error": "END PDF"}
 
     if not pdf_file.filename or not pdf_file.filename.lower().endswith(".pdf"):
         return {"error": "Разрешены только PDF-файлы"}
@@ -121,6 +123,7 @@ async def upload_pdf(request: Request, pdf_file: UploadFile = File(...)):
 @app.post("/api/v1/express_pdf")
 async def upload_pdf(request: Request, pdf_file: UploadFile = File(...)):
     print("def express_upload_pdf")
+    return {"error": "END PDF"}
 
     if not pdf_file.filename or not pdf_file.filename.lower().endswith(".pdf"):
         return {"error": "Разрешены только PDF-файлы"}
